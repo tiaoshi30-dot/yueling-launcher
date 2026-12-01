@@ -1,11 +1,32 @@
-# 悦灵启动器 / Yueling Launcher
+# 悦灵启动器 · Yueling Launcher
 
-Yueling Launcher is an independent Minecraft Java Edition launcher project in early development. It is planned to be free and open source. The intended features include a desktop launcher, an AI companion, Mod and modpack recommendations, explainable crash diagnosis, user-confirmed and backed-up repairs, and playtime statistics.
+一个计划免费开源的 Minecraft Java 桌面启动器：先把启动器后端做完整，再打磨界面；在常规启动能力之外，加入能解释问题、陪你管理游戏的 AI 小伙伴。
 
-## Current status
+## 计划中的功能
 
-This repository is currently a **public project information page**, not a software release. The original backend prototype is under local development and is **not published here yet** while source ownership, upstream-reference boundaries, licenses and platform terms are reviewed. There is no downloadable build. The current prototype cannot sign in to Microsoft/Xbox/Minecraft Services, download Minecraft, launch the game, query online Mod services or invoke a generative AI service. An offline OAuth/PKCE safety core is not a working login.
+### 游戏与启动
+- 使用玩家自己的 Microsoft 账号授权登录，核验游戏资格；管理游戏版本与独立实例。
+- 从获准的来源安装正式版、快照版和适用的 Mod 加载器；检查下载文件与依赖，不捆绑或镜像游戏文件。
+- 发现与选择 Java、设置内存和实例参数，启动游戏；查看下载、启动和更新过程中的错误与日志。
 
-We have registered a project-owned Microsoft personal-account app and submitted its AppID for Minecraft Java Game Services review. **Access has not been approved or enabled.** App registration and form submission alone do not grant access. No Minecraft game files, Mod archives, PCL source code, graphics or assets are distributed here.
+### Mod 与整合包
+- 查看已安装 Mod、版本、加载器和依赖关系；提示重复、缺失依赖与疑似冲突。
+- 预览 `.mrpack` 等整合包的内容、目标实例与安装影响；在平台及作者许可允许时接入在线资源搜索与安装。
+- 安装或更改前展示来源、兼容性和影响范围，由玩家确认；涉及修复时先备份，保留恢复路径。
 
-Yueling Launcher is not affiliated with, endorsed by or an official product of Mojang or Microsoft. Minecraft and related marks belong to their respective owners. A later source release, if cleared, will identify the applicable license and clearly separate our original code from third-party materials.
+### AI 小伙伴与故障处理
+- 根据玩家选择的版本、加载器、已有 Mod 和偏好，推荐合适的 Mod 或整合包，并说明推荐依据与不确定之处。
+- 分析玩家主动提供的崩溃日志，给出可核对的证据与排查顺序，不把猜测写成确定原因。
+- 对可安全处理的故障提供修复预览；只有玩家确认且备份完成后才执行，支持恢复。不会擅自上传日志或自动修改存档。
+
+### 游玩记录与体验
+- 统计游玩时长，按实例、日期和时间段回看；区别真实游戏进程记录与手动记录。
+- 管理实例设置、隐私选项与本地数据；逐步完善桌面界面，让常用功能容易找到。
+
+## 现在做到哪了？
+
+本地后端原型已有有限的**离线能力**：版本与 Java 元数据预检、部分客户端/库/资产完整性检查、本地 Mod 清单及依赖图、整合包只读预览、日志规则诊断、需确认的单 Mod 备份/隔离/恢复、手动计时与本地候选推荐。它们各有边界，不能等同于游戏可运行或在线服务已接通。
+
+**这个公开仓库目前只有项目介绍，没有源码或可下载版本。** 源码仍在核对权属与发布边界。真实 Microsoft/Xbox/Minecraft 登录、游戏下载与游戏启动尚未实现。悦灵自己的 Microsoft AppID 已提交 Minecraft Java Game Services 审核，**尚未获批**；审核申请不等于服务使用许可。
+
+本项目独立开发，不是 Mojang 或 Microsoft 的官方产品；Minecraft 及相关商标归各自权利人。后续源代码只有在权属和平台条款核清后才会公开。
